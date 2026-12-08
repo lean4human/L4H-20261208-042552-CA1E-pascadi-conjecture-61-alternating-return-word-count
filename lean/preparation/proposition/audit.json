@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "q = 2 and c = 1 are included. Each unit is independently quantified.",
+      "clause": "positive-even-length-and-units",
+      "conclusion": "The constant is independent of c, both units and the two widths.",
+      "definitions": "ZMod c realizes ℤ/cℤ and its group of units provides the two coefficients.",
+      "dependencies": "Pascadi §3.1 expands the subpower factor into an estimate for each ε > 0. The fixed B expresses the original Vinogradov width condition.",
+      "hypotheses": "Positivity of q and c, parity of q and the separate bounds on B and ε appear explicitly.",
+      "nonvacuity": "q = 2, c = 8, a₁ = a₂ = 1 and H₁ = H₂ = 1 are admissible.",
+      "quantifiers": "Every positive even q, every fixed B ≥ 1 and ε > 0, one positive C followed by all positive c, both units and admissible real widths.",
+      "scope_and_credit": "Alexandru Pascadi posed this upper bound in arXiv:2511.08445v1 (2025), §6, Conjecture 6.2, and retained it in v2, §6, Conjecture 6.1. A specialization at q = 6, 8, 10 or 12 retains only its stated scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length two the product starts with a₁ and ends with a₂.",
+      "clause": "ordered-alternating-product",
+      "conclusion": "List.ofFn followed by List.prod computes the ordered alternating word of (6.1).",
+      "definitions": "The transfer matrix is [[x,-1],[1,0]], obtained by multiplying T^x by S. The coordinate is cast into ZMod c just before it enters the matrix.",
+      "dependencies": "Matrix.det_fin_two verifies the determinant condition. The independent Lean check expands the length-four word.",
+      "hypotheses": "The input position i.val + 1 is odd exactly when i.val is even.",
+      "nonvacuity": "The zero tuple gives S^q and returns projectively for even q because S² = −I.",
+      "quantifiers": "Each of the q positions occurs once in order.",
+      "scope_and_credit": "The matrix definitions are Pascadi §3.4 (3.18) and the ordered equation is (6.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulo 8 the word with raw coordinates (−3,−2,1,−2) and both coefficients 1 gives 3I. The class of 3 squares to 1 and differs from both signs of 1.",
+      "clause": "full-projective-center",
+      "conclusion": "The return test agrees with the identity in the full center quotient.",
+      "definitions": "The kernel of the quotient map is Subgroup.center. For 2×2 determinant-one matrices over ZMod c the center consists of the scalar involutions.",
+      "dependencies": "Mathlib QuotientGroup.eq_one_iff, Matrix.SpecialLinearGroup.mem_center_iff and Fintype.card_fin. Independently checked in Lean.",
+      "hypotheses": "The same projector works for every positive modulus, including composite moduli.",
+      "nonvacuity": "The zero word in even length is central, and the modulo 8 example exercises an additional central class.",
+      "quantifiers": "For each word, the quotient identity allows every scalar γ with γ² = 1.",
+      "scope_and_credit": "Pascadi (3.15)–(3.17) specifies the full center and its size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For H nonintegral the endpoints are ±floor H. For H integral both endpoints are included. At c = 1 each tuple has the same modular image and remains a separate tuple.",
+      "clause": "literal-integer-box",
+      "conclusion": "Finset.filter followed by card counts each admissible literal tuple exactly once.",
+      "definitions": "Fin q → ℤ keeps literal tuples and Finset.Icc uses precisely the integer endpoints selected by the real floor.",
+      "dependencies": "The independent Lean check proves the floor interval equivalence to the real absolute-value condition.",
+      "hypotheses": "The widths obey 1 ≤ H₁ ≤ H₂ ≤ Bc.",
+      "nonvacuity": "H₁ = H₂ = 1 supplies the all-zero return and includes −1 and 1 in every coordinate.",
+      "quantifiers": "Every ordered tuple in ℤ^q with each coordinate in the closed appropriate width interval.",
+      "scope_and_credit": "The box and integer tuples come from (6.1) and Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 2 the first exponent is 0. With H₂ ≤ Bc, the positive finite modulus c = 1 has uniformly bounded widths for fixed B.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "The direction is the upper bound in (6.2), with both terms present.",
+      "definitions": "The natural powers (q−2)/2 and q/2 are the exact integer exponents for positive even q, with real arithmetic for the coefficient, c^ε and the division by c³.",
+      "dependencies": "For B ≥ 1 shorten each box width to min(Hᵢ,c), replacing coordinates only when Hᵢ > c by centered representatives. A shortened tuple has at most (2B+1)^q original lifts, while the shortened right side is no larger. The B = 1 formulation therefore implies each fixed-B formulation, and B = 1 follows by specialization.",
+      "hypotheses": "The power denominator is positive because c > 0.",
+      "nonvacuity": "The right side is positive and the count contains at least the zero tuple at all admissible parameter choices.",
+      "quantifiers": "For each q, B and ε the same C applies across c, a₁, a₂, H₁ and H₂.",
+      "scope_and_credit": "Pascadi proves the bound for q = 2,4 (Lemma A.1), the all-q matching lower scale (Lemma A.3) and a weaker q = 6 upper bound (Proposition 6.2). The fixed TrureTuring contributions are six-letter partial results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf18ffdae2085c768f80378602a925abbdf5a8d192b1aa007287310b34a00e97",
+  "repository": "lean4human/L4H-20261208-042552-CA1E-pascadi-conjecture-61-alternating-return-word-count",
+  "reviewer_operation": "site-review-fkFz21tjc2IM4yqBij1W4roPFyk0GyQCbFHieY51Vjk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese frozen readings and the verified Lean target preserve every mathematical clause of the complete Conjecture 6.1, (6.1)–(6.2). The reindexing, box, quotient and uniform constant account for the translation of all domains, hypotheses and the conclusion. The six-letter case still requires the uniform full-center count across the remaining intermediate widths and arbitrary moduli, including joint control of the middle-coordinate and gcd strata. For H₁ = H₂ = c^(3/4), the power scale in (6.3) is c² and that in (6.2) is c^(3/2), up to subpower factors. The checked results also leave fixed longer even lengths without the required uniform estimate.",
+  "source_digest": "78487b376f35f2765923bfb20516c5b56a09c8351774248e80e3b4ef463678ab",
+  "target_id": "proposition"
+}

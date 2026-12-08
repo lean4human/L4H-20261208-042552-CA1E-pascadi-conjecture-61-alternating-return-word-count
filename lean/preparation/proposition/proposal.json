@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q$ be a positive even integer, $B\\ge1$ a fixed real number, and $\\varepsilon>0$. The modulus $c$ ranges over all positive integers, $a_1,a_2$ over the units of $R=\\mathbb Z/c\\mathbb Z$, and $H_1,H_2$ over real numbers with $1\\le H_1\\le H_2\\le Bc$.",
+      "id": "positive-even-length-and-units",
+      "lean_fragment": "∀ (q : ℕ), 0 < q → Even q →\n    ∀ (B ε : ℝ), 1 ≤ B → 0 < ε →\n      ∃ C : ℝ, 0 < C ∧\n        ∀ (c : ℕ), 0 < c → ∀ (a₁ a₂ : (ZMod c)ˣ) (H₁ H₂ : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ T^{a_1h_1}S\\,T^{a_2h_2}S\\cdots T^{a_1h_{q-1}}S\\,T^{a_2h_q}S=I\\quad\\text{in }\\mathrm{PSL}_2(R). $$",
+      "id": "ordered-alternating-product",
+      "lean_fragment": "let a : ZMod c := if i.val % 2 = 0 then a₁ else a₂\n    pascadiReturnStep (a * (h i : ZMod c))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $T^x$ for $x\\in R$ is the translation matrix with upper-right entry $x$. The group $\\mathrm{PSL}_2(R)$ is the quotient of $\\mathrm{SL}_2(R)$ by its full center. The displayed identity therefore means that the matrix product in $\\mathrm{SL}_2(R)$ equals $\\gamma I$ for some $\\gamma\\in R$ with $\\gamma^2=1$.",
+      "id": "full-projective-center",
+      "lean_fragment": "let project := QuotientGroup.mk' (Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) (ZMod c)))\n  exact (box.filter fun h => project (pascadiReturnWord a₁ a₂ h) = 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The intervals include their integer endpoints, and distinct integer tuples count separately even when their reductions coincide.",
+      "id": "literal-integer-box",
+      "lean_fragment": "let box := Fintype.piFinset fun i : Fin q =>\n    let H := if i.val % 2 = 0 then H₁ else H₂\n    Finset.Icc (-⌊H⌋ : ℤ) ⌊H⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every positive even $q$, every fixed $B\\ge1$ and each $\\varepsilon>0$, there exists a constant $C(q,B,\\varepsilon)>0$, uniform in $c,a_1,a_2,H_1,H_2$ under the stated hypotheses, such that\n$$ N_q(c;a_1,a_2;H_1,H_2)\n\\le C(q,B,\\varepsilon)c^\\varepsilon\n\\left(H_2^{(q-2)/2}+\\frac{(H_1H_2)^{q/2}}{c^3}\\right)?$$",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "(pascadiReturnCount q a₁ a₂ H₁ H₂ : ℝ) ≤\n            C * (c : ℝ) ^ ε *\n              (H₂ ^ ((q - 2) / 2 : ℕ) + (H₁ * H₂) ^ (q / 2 : ℕ) / (c : ℝ) ^ (3 : ℕ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3efb627b2ad328707063ef62f39f059764f6396a",
+  "reading": {
+    "en": {
+      "contribution": "The full conjecture asks for a common upper bound for every fixed positive even length with arbitrary modulus and both units, matching the lower scale in Appendix A up to a subpower factor.",
+      "credit": "Alexandru Pascadi posed this upper bound in arXiv:2511.08445v1 (2025), §6, Conjecture 6.2, and retained it in v2, §6, Conjecture 6.1. Lemma A.1 establishes the cases q = 2 and 4, Lemma A.3 the lower bound for all q, and Proposition 6.2 covers the conjectured six-letter estimate in specific width ranges. TrureTuring at 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871 provides a fixed-middle fiber bound and a restricted prime-cube result.",
+      "motivation": "Return counts control moments of the amplifier for bilinear forms with Kloosterman sums. The two terms represent the degenerate and group-size scales.",
+      "statement": "For $R=\\mathbb Z/c\\mathbb Z$, write\n$$T=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.$$\nLet $N_q(c;a_1,a_2;H_1,H_2)$ count the ordered integer tuples $(h_1,\\ldots,h_q)$ with $|h_i|\\le H_1$ at odd positions and $|h_i|\\le H_2$ at even positions such that\n$$ T^{a_1h_1}S\\,T^{a_2h_2}S\\cdots T^{a_1h_{q-1}}S\\,T^{a_2h_q}S=I\\quad\\text{in }\\mathrm{PSL}_2(R). $$\nHere $T^x$ for $x\\in R$ is the translation matrix with upper-right entry $x$. The group $\\mathrm{PSL}_2(R)$ is the quotient of $\\mathrm{SL}_2(R)$ by its full center. The displayed identity therefore means that the matrix product in $\\mathrm{SL}_2(R)$ equals $\\gamma I$ for some $\\gamma\\in R$ with $\\gamma^2=1$. The intervals include their integer endpoints, and distinct integer tuples count separately even when their reductions coincide.\n\nIs it true that for every positive even $q$, every fixed $B\\ge1$ and each $\\varepsilon>0$, there exists a constant $C(q,B,\\varepsilon)>0$, uniform in $c,a_1,a_2,H_1,H_2$ under the stated hypotheses, such that\n$$ N_q(c;a_1,a_2;H_1,H_2)\n\\le C(q,B,\\varepsilon)c^\\varepsilon\n\\left(H_2^{(q-2)/2}+\\frac{(H_1H_2)^{q/2}}{c^3}\\right)?$$",
+      "title": "Pascadi’s Conjecture 6.1 on alternating return words in PSL₂"
+    },
+    "zh": {
+      "contribution": "猜想对每个正偶数长度、任意正模数和两任意单位提出统一上界，与附录 A 中的下界至多相差模数的次幂因子。",
+      "credit": "Alexandru Pascadi 于 2025 年在首版提出猜想 6.2，第二版编号为 6.1。引理 A.1 给出两项和四项的上界，引理 A.3 给出全偶数长度的下界，命题 6.2 的六项上界在特定盒宽内达到猜想尺度。固定提交的 TrureTuring 给出六项的固定中间坐标纤维界以及受限的素数立方结果。",
+      "motivation": "交替回返词的计数用于控制克洛斯特曼和双线性型中的放大器矩。右侧两项对应退化回返和由群大小预测的数量级。",
+      "statement": "在 $R=\\mathbb Z/c\\mathbb Z$ 上，记\n$$T=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.$$\n令 $N_q(c;a_1,a_2;H_1,H_2)$ 为满足下列条件的有序整数元组 $(h_1,\\ldots,h_q)$ 数量。奇数位置满足 $|h_i|\\le H_1$，偶数位置满足 $|h_i|\\le H_2$，并且\n$$ T^{a_1h_1}S\\,T^{a_2h_2}S\\cdots T^{a_1h_{q-1}}S\\,T^{a_2h_q}S=I\\quad\\text{于 }\\mathrm{PSL}_2(R). $$\n对 $x\\in R$，$T^x$ 表示右上角为 $x$ 的平移矩阵。$\\mathrm{PSL}_2(R)$ 是 $\\mathrm{SL}_2(R)$ 除以完整中心所得的商群，因此上述条件等价于 $\\mathrm{SL}_2(R)$ 中的矩阵乘积等于某个 $\\gamma I$，其中 $\\gamma\\in R$ 且 $\\gamma^2=1$。整数区间包含端点。同余的不同整数元组分别计数。\n\n是否对每个正偶数 $q$、每个固定的 $B\\ge1$ 和每个 $\\varepsilon>0$，都存在对 $c,a_1,a_2,H_1,H_2$ 一致的常数 $C(q,B,\\varepsilon)>0$，使得在上述假设下\n$$ N_q(c;a_1,a_2;H_1,H_2)\n\\le C(q,B,\\varepsilon)c^\\varepsilon\n\\left(H_2^{(q-2)/2}+\\frac{(H_1H_2)^{q/2}}{c^3}\\right)?$$",
+      "title": "Pascadi 猜想 6.1：PSL₂ 中交替回返词的计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-042552-CA1E-pascadi-conjecture-61-alternating-return-word-count",
+  "review_scope": {
+    "boundary_cases": "The positive even range starts at q = 2, the modulus starts at c = 1, both endpoint signs are admitted, and composite moduli can have central scalars beyond ±1.",
+    "correspondence": {
+      "conclusion": "The original two-term upper bound in (6.2), with the subpower factor quantified through all ε > 0.",
+      "correspondence": "Reindex by i.val + 1, use the equality of closed integer intervals and the real inequalities, and apply the full-center quotient test to the ordered product.",
+      "definitions": "SL₂ modulo its full center, ordered matrices T^x S, alternating closed integer box.",
+      "hypotheses": "Positive even q, positive integer c, two independently arbitrary units, real widths 1 ≤ H₁ ≤ H₂ ≪ c.",
+      "reviewer": "site-review-fkFz21tjc2IM4yqBij1W4roPFyk0GyQCbFHieY51Vjk",
+      "scope": "The complete upper-bound conjecture. The median-range discussion at q = 6, 8 and 10 gives specializations. The equal-width prime-modulus applications in §2.5 use both units equal to 1. The literal q = 8 conditional application is M ≍ N > p^(3/8+o(1)), a threshold also attributed there to Kowalski, Michel and Sawin [33].",
+      "source_statement": "Alexandru Pascadi, Non-abelian amplification and bilinear forms with Kloosterman sums, arXiv:2511.08445v2, §6, Conjecture 6.1 and (6.1)–(6.2), with definitions in §3.1 and §3.4, (3.15)–(3.18)."
+    },
+    "dependencies": "The target imports Mathlib only. The cited partial results are background for the open target. The six-letter case still requires the uniform full-center count across the remaining intermediate widths and arbitrary moduli, including joint control of the middle-coordinate and gcd strata. For H₁ = H₂ = c^(3/4), the power scale in (6.3) is c² and that in (6.2) is c^(3/2), up to subpower factors. The checked results also leave fixed longer even lengths without the required uniform estimate.",
+    "domains": "Natural positive q and c, units of ZMod c, integer word coordinates and real width and bound parameters.",
+    "nonvacuity": "S² = −I gives the all-zero return at every allowed q. The modulo 8 check realizes a non-sign central return.",
+    "preparer": "site-publication-3efb627b2ad328707063ef62f39f059764f6396a",
+    "reviewer": "site-review-fkFz21tjc2IM4yqBij1W4roPFyk0GyQCbFHieY51Vjk",
+    "source_sha256": "78487b376f35f2765923bfb20516c5b56a09c8351774248e80e3b4ef463678ab",
+    "target_digest": "4a2e2f7acdd1916e24b864f33b748371b8375d9c7cc53ba513c6b4e873af8fe0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexandru Pascadi"
+    ],
+    "locator": "arXiv:2511.08445v2, §6, Conjecture 6.1 and equations (6.1)–(6.2). Notation in §3.1 and §3.4, equations (3.15)–(3.18). First posed in v1, §6, Conjecture 6.2.",
+    "path": "README.md",
+    "prior_credit": "Pascadi proves the upper bound for q=2 and q=4 in Appendix A, Lemma A.1, and the matching lower bound for every positive even q in Lemma A.3. Proposition 6.2 proves the weaker six-letter upper bound and yields the conjectured estimate when H₁² ≪ c or H₁,H₂ ≍ c. At the cited TrureTuring revision, a six-letter fixed-middle fiber bound and a uniform prime-cube slice give partial results for q=6.",
+    "revision": "3efb627b2ad328707063ef62f39f059764f6396a",
+    "sha256": "78487b376f35f2765923bfb20516c5b56a09c8351774248e80e3b4ef463678ab"
+  },
+  "source_digest": "78487b376f35f2765923bfb20516c5b56a09c8351774248e80e3b4ef463678ab",
+  "sources": {
+    "README.md": {
+      "sha256": "78487b376f35f2765923bfb20516c5b56a09c8351774248e80e3b4ef463678ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\n/-- The determinant-one matrix of the letter `T^x S` in equations (3.18) and (6.1). -/\ndef pascadiReturnStep {c : ℕ} (x : ZMod c) :\n    Matrix.SpecialLinearGroup (Fin 2) (ZMod c) :=\n  ⟨!![x, -1; 1, 0], by simp [Matrix.det_fin_two]⟩\n\n/-- The word is multiplied in order of increasing position, starting with the first unit. -/\ndef pascadiReturnWord {c q : ℕ} (a₁ a₂ : (ZMod c)ˣ) (h : Fin q → ℤ) :\n    Matrix.SpecialLinearGroup (Fin 2) (ZMod c) :=\n  (List.ofFn fun i : Fin q =>\n    let a : ZMod c := if i.val % 2 = 0 then a₁ else a₂\n    pascadiReturnStep (a * (h i : ZMod c))).prod\n\n/-- Count literal integer words from the two closed intervals, with identity tested in the\nquotient by the full center of the special linear group. -/\nnoncomputable def pascadiReturnCount {c : ℕ} (q : ℕ) (a₁ a₂ : (ZMod c)ˣ)\n    (H₁ H₂ : ℝ) : ℕ := by\n  classical\n  let box := Fintype.piFinset fun i : Fin q =>\n    let H := if i.val % 2 = 0 then H₁ else H₂\n    Finset.Icc (-⌊H⌋ : ℤ) ⌊H⌋\n  let project := QuotientGroup.mk' (Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) (ZMod c)))\n  exact (box.filter fun h => project (pascadiReturnWord a₁ a₂ h) = 1).card\n\n/-- Pascadi, arXiv:2511.08445v2, Conjecture 6.1. The fixed parameter B expresses H₂ ≪ c. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ), 0 < q → Even q →\n    ∀ (B ε : ℝ), 1 ≤ B → 0 < ε →\n      ∃ C : ℝ, 0 < C ∧\n        ∀ (c : ℕ), 0 < c → ∀ (a₁ a₂ : (ZMod c)ˣ) (H₁ H₂ : ℝ),\n          1 ≤ H₁ → H₁ ≤ H₂ → H₂ ≤ B * (c : ℝ) →\n          (pascadiReturnCount q a₁ a₂ H₁ H₂ : ℝ) ≤\n            C * (c : ℝ) ^ ε *\n              (H₂ ^ ((q - 2) / 2 : ℕ) + (H₁ * H₂) ^ (q / 2 : ℕ) / (c : ℝ) ^ (3 : ℕ))\n",
+    "state": "preparing",
+    "target_digest": "4a2e2f7acdd1916e24b864f33b748371b8375d9c7cc53ba513c6b4e873af8fe0"
+  },
+  "target_id": "proposition"
+}
