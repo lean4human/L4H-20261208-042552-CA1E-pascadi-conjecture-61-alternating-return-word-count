@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-042552-CA1E-pascadi-conjecture-61-alternating-return-word-count",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $R=\\mathbb Z/c\\mathbb Z$, write\n$$T=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.$$\nLet $N_q(c;a_1,a_2;H_1,H_2)$ count the ordered integer tuples $(h_1,\\ldots,h_q)$ with $|h_i|\\le H_1$ at odd positions and $|h_i|\\le H_2$ at even positions such that\n$$ T^{a_1h_1}S\\,T^{a_2h_2}S\\cdots T^{a_1h_{q-1}}S\\,T^{a_2h_q}S=I\\quad\\text{in }\\mathrm{PSL}_2(R). $$\nHere $T^x$ for $x\\in R$ is the translation matrix with upper-right entry $x$. The group $\\mathrm{PSL}_2(R)$ is the quotient of $\\mathrm{SL}_2(R)$ by its full center. The displayed identity therefore means that the matrix product in $\\mathrm{SL}_2(R)$ equals $\\gamma I$ for some $\\gamma\\in R$ with $\\gamma^2=1$. The intervals include their integer endpoints, and distinct integer tuples count separately even when their reductions coincide.\n\nIs it true that for every positive even $q$, every fixed $B\\ge1$ and each $\\varepsilon>0$, there exists a constant $C(q,B,\\varepsilon)>0$, uniform in $c,a_1,a_2,H_1,H_2$ under the stated hypotheses, such that\n$$ N_q(c;a_1,a_2;H_1,H_2)\n\\le C(q,B,\\varepsilon)c^\\varepsilon\n\\left(H_2^{(q-2)/2}+\\frac{(H_1H_2)^{q/2}}{c^3}\\right)?$$",
+          "title": "Pascadi’s Conjecture 6.1 on alternating return words in PSL₂",
+          "value": "The two terms capture the scales of degenerate returns and of the return count predicted by equidistribution over the projective group. The conjecture would give an upper bound matching Pascadi’s unconditional lower bound up to a subpower factor in the modulus. The counts enter the moment estimates used for bilinear forms with Kloosterman sums."
+        },
+        "zh": {
+          "statement": "在 $R=\\mathbb Z/c\\mathbb Z$ 上，记\n$$T=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.$$\n令 $N_q(c;a_1,a_2;H_1,H_2)$ 为满足下列条件的有序整数元组 $(h_1,\\ldots,h_q)$ 数量。奇数位置满足 $|h_i|\\le H_1$，偶数位置满足 $|h_i|\\le H_2$，并且\n$$ T^{a_1h_1}S\\,T^{a_2h_2}S\\cdots T^{a_1h_{q-1}}S\\,T^{a_2h_q}S=I\\quad\\text{于 }\\mathrm{PSL}_2(R). $$\n对 $x\\in R$，$T^x$ 表示右上角为 $x$ 的平移矩阵。$\\mathrm{PSL}_2(R)$ 是 $\\mathrm{SL}_2(R)$ 除以完整中心所得的商群，因此上述条件等价于 $\\mathrm{SL}_2(R)$ 中的矩阵乘积等于某个 $\\gamma I$，其中 $\\gamma\\in R$ 且 $\\gamma^2=1$。整数区间包含端点。同余的不同整数元组分别计数。\n\n是否对每个正偶数 $q$、每个固定的 $B\\ge1$ 和每个 $\\varepsilon>0$，都存在对 $c,a_1,a_2,H_1,H_2$ 一致的常数 $C(q,B,\\varepsilon)>0$，使得在上述假设下\n$$ N_q(c;a_1,a_2;H_1,H_2)\n\\le C(q,B,\\varepsilon)c^\\varepsilon\n\\left(H_2^{(q-2)/2}+\\frac{(H_1H_2)^{q/2}}{c^3}\\right)?$$",
+          "title": "Pascadi 猜想 6.1：PSL₂ 中交替回返词的计数",
+          "value": "两项分别对应退化回返的数量级和射影群上均匀分布所预示的数量级。若猜想成立，上界与 Pascadi 的无条件下界至多相差模数的次幂因子。这一计数进入克洛斯特曼和双线性型的矩估计。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexandru Pascadi"
+        ],
+        "locator": "arXiv:2511.08445v2, §6, Conjecture 6.1 and equations (6.1)–(6.2). Notation in §3.1 and §3.4, equations (3.15)–(3.18). First posed in v1, §6, Conjecture 6.2.",
+        "path": "README.md",
+        "prior_credit": "Pascadi proves the upper bound for q=2 and q=4 in Appendix A, Lemma A.1, and the matching lower bound for every positive even q in Lemma A.3. Proposition 6.2 proves the weaker six-letter upper bound and yields the conjectured estimate when H₁² ≪ c or H₁,H₂ ≍ c. At the cited TrureTuring revision, a six-letter fixed-middle fiber bound and a uniform prime-cube slice give partial results for q=6.",
+        "revision": "3efb627b2ad328707063ef62f39f059764f6396a",
+        "sha256": "78487b376f35f2765923bfb20516c5b56a09c8351774248e80e3b4ef463678ab"
+      },
+      "state": "preparing",
+      "target_digest": "4a2e2f7acdd1916e24b864f33b748371b8375d9c7cc53ba513c6b4e873af8fe0"
+    }
+  }
 }
