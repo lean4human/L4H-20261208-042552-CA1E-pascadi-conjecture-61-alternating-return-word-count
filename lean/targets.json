@@ -24,6 +24,30 @@
           "value": "两项分别对应退化回返的数量级和射影群上均匀分布所预示的数量级。若猜想成立，上界与 Pascadi 的无条件下界至多相差模数的次幂因子。这一计数进入克洛斯特曼和双线性型的矩估计。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive even range starts at q = 2, the modulus starts at c = 1, both endpoint signs are admitted, and composite moduli can have central scalars beyond ±1.",
+        "correspondence": {
+          "conclusion": "The original two-term upper bound in (6.2), with the subpower factor quantified through all ε > 0.",
+          "correspondence": "Reindex by i.val + 1, use the equality of closed integer intervals and the real inequalities, and apply the full-center quotient test to the ordered product.",
+          "definitions": "SL₂ modulo its full center, ordered matrices T^x S, alternating closed integer box.",
+          "hypotheses": "Positive even q, positive integer c, two independently arbitrary units, real widths 1 ≤ H₁ ≤ H₂ ≪ c.",
+          "reviewer": "site-review-fkFz21tjc2IM4yqBij1W4roPFyk0GyQCbFHieY51Vjk",
+          "scope": "The complete upper-bound conjecture. The median-range discussion at q = 6, 8 and 10 gives specializations. The equal-width prime-modulus applications in §2.5 use both units equal to 1. The literal q = 8 conditional application is M ≍ N > p^(3/8+o(1)), a threshold also attributed there to Kowalski, Michel and Sawin [33].",
+          "source_statement": "Alexandru Pascadi, Non-abelian amplification and bilinear forms with Kloosterman sums, arXiv:2511.08445v2, §6, Conjecture 6.1 and (6.1)–(6.2), with definitions in §3.1 and §3.4, (3.15)–(3.18)."
+        },
+        "dependencies": "The target imports Mathlib only. The cited partial results are background for the open target. The six-letter case still requires the uniform full-center count across the remaining intermediate widths and arbitrary moduli, including joint control of the middle-coordinate and gcd strata. For H₁ = H₂ = c^(3/4), the power scale in (6.3) is c² and that in (6.2) is c^(3/2), up to subpower factors. The checked results also leave fixed longer even lengths without the required uniform estimate.",
+        "domains": "Natural positive q and c, units of ZMod c, integer word coordinates and real width and bound parameters.",
+        "evidence": {
+          "audit_sha256": "6929bff34bd0671fbd813843ef54e224b77507be1612f30b60915e77fe316187",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf18ffdae2085c768f80378602a925abbdf5a8d192b1aa007287310b34a00e97"
+        },
+        "nonvacuity": "S² = −I gives the all-zero return at every allowed q. The modulo 8 check realizes a non-sign central return.",
+        "preparer": "site-publication-3efb627b2ad328707063ef62f39f059764f6396a",
+        "reviewer": "site-review-fkFz21tjc2IM4yqBij1W4roPFyk0GyQCbFHieY51Vjk",
+        "source_sha256": "78487b376f35f2765923bfb20516c5b56a09c8351774248e80e3b4ef463678ab",
+        "target_digest": "4a2e2f7acdd1916e24b864f33b748371b8375d9c7cc53ba513c6b4e873af8fe0"
+      },
       "source": {
         "authors": [
           "Alexandru Pascadi"
@@ -34,7 +58,7 @@
         "revision": "3efb627b2ad328707063ef62f39f059764f6396a",
         "sha256": "78487b376f35f2765923bfb20516c5b56a09c8351774248e80e3b4ef463678ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4a2e2f7acdd1916e24b864f33b748371b8375d9c7cc53ba513c6b4e873af8fe0"
     }
   }
